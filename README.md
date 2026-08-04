@@ -73,3 +73,4 @@ Como o projeto é construído inteiramente com tecnologias web nativas (Vanilla 
 *   **LinkedIn:** [linkedin.com/in/davi-cardozo](https://www.linkedin.com/in/davi-cardozo/)
 *   **GitHub:** [github.com/DaviSCardozo](https://github.com/DaviSCardozo)
 *   **E-mail:** [dev.davicardozo@gmail.com](mailto:dev.davicardozo@gmail.com)
+*   **Page:** https://daviscardozo.github.io/landing-page-davi/
