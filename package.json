@@ -1,0 +1,11 @@
+{
+  "name": "landing-page-davi",
+  "private": true,
+  "description": "Portfólio estático. Este arquivo existe só para os testes; o site não tem build.",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}
