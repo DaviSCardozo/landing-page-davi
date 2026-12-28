@@ -210,4 +210,5 @@ test("a foto original, com o título não publicado escrito no quadro, não é u
   // O recorte img/perfil.webp tira o quadro. Ao trocar a foto, conferir também o texto DENTRO da imagem.
   const html = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "index.html"), "utf8");
   assert.ok(!html.includes("perfil-trabalho"));
+  assert.ok(!require("node:fs").existsSync(require("node:path").join(__dirname, "..", "img", "perfil-trabalho.png")));
 });
