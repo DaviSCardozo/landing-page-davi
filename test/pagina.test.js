@@ -212,3 +212,56 @@ test("a foto original, com o título não publicado escrito no quadro, não é u
   assert.ok(!html.includes("perfil-trabalho"));
   assert.ok(!require("node:fs").existsSync(require("node:path").join(__dirname, "..", "img", "perfil-trabalho.png")));
 });
+
+test("revisão: e-mail com caractere inválido não é enviado; válidos passam", () => {
+    for (const email of ["ana@x,y.com", "ana@-.com", "a,b@x.com", "<ana>@x.com"]) {
+        const p = montar({ fetch: ok({ success: "true" }) });
+        preencher(p, "Ana", email);
+        p.enviar("#formContato");
+        assert.notEqual(p.$("#email-erro").textContent, "", email);
+        assert.equal(p.chamadas.length, 0, email);
+    }
+    for (const email of ["ana.b+c@sub.exemplo.com.br", "o'neil@x-y.com", "a@açúcar.com.br"]) {
+        const p = montar({ fetch: ok({ success: "true" }) });
+        preencher(p, "Ana", email);
+        p.enviar("#formContato");
+        assert.equal(p.chamadas.length, 1, email);
+    }
+});
+
+test("revisão: campos travados durante o envio e a busca, liberados depois", async () => {
+    const p = montar({ fetch: ok({ success: "true", erro: true }) });
+    preencher(p);
+    p.enviar("#formContato");
+    p.digitar("#cep", "99999999");
+    p.enviar("#formCep");
+    for (const s of ["#nome", "#email", "#mensagem", "#cep"]) assert.equal(p.$(s).readOnly, true, s);
+    await esperar();
+    for (const s of ["#nome", "#email", "#mensagem", "#cep"]) assert.equal(p.$(s).readOnly, false, s);
+});
+
+test("revisão: CEP colado com ponto cabe no campo e é formatado", () => {
+    const p = montar();
+    assert.ok(p.$("#cep").maxLength >= "90.010-000".length);
+    p.digitar("#cep", "90.010-000");
+    assert.equal(p.$("#cep").value, "90010-000");
+});
+
+test("e-mail: 254 caracteres passa, 255 não é enviado", () => {
+    for (const [total, enviados] of [[254, 1], [255, 0]]) {
+        const p = montar({ fetch: ok({ success: "true" }) });
+        preencher(p, "Ana", "a".repeat(total - "@x.com".length) + "@x.com");
+        p.enviar("#formContato");
+        assert.equal(p.chamadas.length, enviados, total + " caracteres");
+        assert.equal(p.$("#email-erro").textContent.includes("254"), enviados === 0);
+    }
+});
+
+test("CEP: segundo envio durante a busca não dispara outra", async () => {
+    const p = montar({ fetch: ok({ erro: true }) });
+    p.digitar("#cep", "99999999");
+    p.enviar("#formCep");
+    p.enviar("#formCep");
+    assert.equal(p.chamadas.length, 1);
+    await esperar();
+});

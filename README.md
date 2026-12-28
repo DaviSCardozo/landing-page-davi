@@ -9,7 +9,7 @@ A aplicação foi projetada para apresentar minha trajetória profissional, minh
 ## 🛠️ Tecnologias e Ferramentas Utilizadas
 
 *   **Estrutura:** [HTML5](https://developer.mozilla.org/pt-BR/docs/Web/HTML) semântico e estruturado.
-*   **Estilização:** [CSS3 Moderno](https://developer.mozilla.org/pt-BR/docs/Web/CSS) (Variáveis CSS, Flexbox, Grid Layout, Animações `@keyframes`, Responsividade com Media Queries).
+*   **Estilização:** [CSS3 Moderno](https://developer.mozilla.org/pt-BR/docs/Web/CSS) (Variáveis CSS, Flexbox, Grid Layout, Responsividade com Media Queries).
 *   **Comportamento:** [JavaScript (ES6+)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript) para interações assíncronas, manipulação do DOM e lógica de formulários.
 *   **Integrações Externas:**
     *   [API ViaCEP](https://viacep.com.br/): Busca assíncrona de endereços a partir do CEP.
@@ -27,7 +27,7 @@ A aplicação foi projetada para apresentar minha trajetória profissional, minh
 
 ## 💻 Como rodar e testar
 
-O site não tem build: abra o `index.html`. Para os testes (Node 20 ou mais novo):
+O site não tem build: abra o `index.html`. Para os testes (Node 22.22.2+ na linha 22, 24.15.0+ na linha 24, ou 26 ou mais novo, exigência do jsdom):
 
 ```bash
 npm ci

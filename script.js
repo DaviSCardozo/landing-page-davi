@@ -20,6 +20,8 @@
             var partes = t.split("@");
             if (partes.length !== 2 || !partes[0]) return "o e-mail precisa de um nome, um @ e o provedor, como nome@provedor.com.";
             if (!/^[^.]+(\.[^.]+)+$/.test(partes[1])) return "o que vem depois do @ está incompleto. Use algo como provedor.com.";
+            if (!/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+$/i.test(partes[0])) return "o e-mail tem um caractere inválido antes do @. Confira o endereço.";
+            if (!/^[a-z0-9À-ÿ]([a-z0-9À-ÿ-]*[a-z0-9À-ÿ])?(\.[a-z0-9À-ÿ]([a-z0-9À-ÿ-]*[a-z0-9À-ÿ])?)+$/i.test(partes[1])) return "o que vem depois do @ tem um caractere inválido. Confira o endereço.";
             if (t.length > 254) return "o e-mail passou de 254 caracteres. Confira o endereço.";
             return "";
         },
@@ -135,6 +137,7 @@
             }
 
             enviando = true;
+            campos.forEach(function (c) { c.readOnly = true; });
             botao.disabled = true;
             botao.textContent = "Enviando…";
             avisar("", "Enviando sua mensagem…");
@@ -165,6 +168,7 @@
                 })
                 .finally(function () {
                     enviando = false;
+                    campos.forEach(function (c) { c.readOnly = false; });
                     botao.disabled = false;
                     botao.textContent = "Enviar mensagem";
                 });
@@ -187,7 +191,7 @@
 
         campo.addEventListener("input", function () {
             // Só formata quando o texto é numérico: letras ficam visíveis para o erro explicar.
-            if (!/[^\d\-]/.test(campo.value)) {
+            if (!/[^\d\s.\-]/.test(campo.value)) {
                 var n = campo.value.replace(/\D/g, "").slice(0, 8);
                 campo.value = n.length > 5 ? n.slice(0, 5) + "-" + n.slice(5) : n;
             }
@@ -208,6 +212,7 @@
             }
 
             botao.disabled = true;
+            campo.readOnly = true;
             botao.textContent = "Buscando…";
             resultado.replaceChildren(paragrafo("carregando", "Buscando o endereço…"));
 
@@ -238,6 +243,7 @@
                 })
                 .finally(function () {
                     botao.disabled = false;
+                    campo.readOnly = false;
                     botao.textContent = "Buscar CEP";
                 });
         });
