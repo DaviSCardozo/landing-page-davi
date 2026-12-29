@@ -193,7 +193,7 @@ test("página: sem link morto, arquivos existem, um h1, metadados", () => {
     assert.equal(d.documentElement.lang, "pt-BR");
     for (const s of ['meta[name=description]', 'meta[property="og:image"]', 'meta[property="og:title"]', "link[rel=icon]"]) assert.ok(d.querySelector(s), s);
     const n = d.querySelectorAll(".projeto").length;
-    assert.ok(n >= 4 && n <= 6);
+    assert.equal(n, 3);
     for (const img of d.querySelectorAll("img")) assert.ok(img.alt.trim());
 });
 
@@ -264,4 +264,12 @@ test("CEP: segundo envio durante a busca não dispara outra", async () => {
     p.enviar("#formCep");
     assert.equal(p.chamadas.length, 1);
     await esperar();
+});
+
+test("o projeto pessoal retirado não volta para a página", () => {
+    const leia = fs.readFileSync(path.join(raiz, "README.md"), "utf8");
+    const publicado = [html, script, css, leia, ...fs.readdirSync(path.join(raiz, "img"))].join("\n");
+    assert.doesNotMatch(publicado, /controle[\s_-]*financeiro/i);
+    const titulos = [...new JSDOM(html).window.document.querySelectorAll(".projeto h3")].map((h) => h.textContent);
+    assert.deepEqual(titulos, ["Oferta Super", "Verzel Pass", "Arremate83"]);
 });
