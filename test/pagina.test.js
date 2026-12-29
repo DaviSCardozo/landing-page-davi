@@ -267,7 +267,9 @@ test("CEP: segundo envio durante a busca não dispara outra", async () => {
 });
 
 test("o projeto pessoal retirado não volta para a página", () => {
-    assert.doesNotMatch(html, /controle[\s_-]*financeiro|controlefinanceiro-c58/i);
+    const leia = fs.readFileSync(path.join(raiz, "README.md"), "utf8");
+    const publicado = [html, script, css, leia, ...fs.readdirSync(path.join(raiz, "img"))].join("\n");
+    assert.doesNotMatch(publicado, /controle[\s_-]*financeiro/i);
     const titulos = [...new JSDOM(html).window.document.querySelectorAll(".projeto h3")].map((h) => h.textContent);
     assert.deepEqual(titulos, ["Oferta Super", "Verzel Pass", "Arremate83"]);
 });
